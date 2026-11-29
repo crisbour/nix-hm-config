@@ -34,15 +34,15 @@
       # Declarative device and folder configuration
       settings = {
         devices = {
-          "precision" = { id = "G7TYXCQ-7QGHWJU-NPFCBYN-K47EDJL-3BSAPOW-TD4ZMNP-C6LP5NQ-GHRAWAO"; };
-          "w6725" = { id = "SIJETLK-FBEYYXH-4UE4JBQ-JYZXIVK-NHPJLCN-KXDH4HQ-KLJQNZ4-DKXBJQY"; };
+          "promax" = { id = "5J7Z7W6-HIZ2N26-XGPSVK3-NX4BNE4-IX5I2AH-YCCIRLO-EITPJ6O-3YSB6AV"; };
+          "w6725" = { id = "R6SL2VX-A33N6GM-JK6ZILY-IQI4CO6-IG54KC7-ZPZOFSK-J5UJQZD-XAWYHAO"; };
           #"w9098" = { id = "ZXJRZV4-ZLEGFRF-4DHGLFV-DYIBCFJ-K7JEYDQ-KBHZFKI-M4PYZ65-7LJVIQX"; };
         };
 
         folders = {
           "Documents" = {
             path = "/home/cristi/Documents";
-            devices = [ "precision" "w6725" ];
+            devices = [ "w6725" "promax" ];
           };
         };
       };
@@ -59,6 +59,5 @@
     };
   };
 
-  networking.firewall.allowedTCPPorts = [ 8384 22000 ];
-  networking.firewall.allowedUDPPorts = [ 22000 21027 ];
+  networking.firewall.allowedTCPPorts = [ 8384 ];
 }
