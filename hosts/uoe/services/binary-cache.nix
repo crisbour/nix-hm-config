@@ -1,5 +1,6 @@
 { pkgs, config, ... }:
 {
+  # Setup following: https://nix.dev/tutorials/nixos/binary-cache-setup.html
   services.nix-serve = {
     enable = true;
     package = pkgs.nix-serve-ng;
@@ -16,6 +17,6 @@
   #};
 
   networking.firewall.allowedTCPPorts = [
-    config.services.nginx.defaultHTTPListenPort
+    config.services.nix-serve.port
   ];
 }
