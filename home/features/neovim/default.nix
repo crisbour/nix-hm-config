@@ -23,6 +23,18 @@ with lib; {
 
     # Toggle LSP diagnostics of errors to make text readable
     initLua = ''
+      -- Go to window in split views
+      vim.keymap.set({'n', 'v'}, '<A-j>', '<C-w>j')
+      vim.keymap.set({'n', 'v'}, '<A-k>', '<C-w>k')
+      vim.keymap.set({'n', 'v'}, '<A-h>', '<C-w>h')
+      vim.keymap.set({'n', 'v'}, '<A-l>', '<C-w>l')
+
+      -- Move selected line
+      vim.keymap.set("v", "<C-j>", ":m '>+1<CR>gv=gv")
+      vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv")
+
+
+      -- LSP Diagnostics Toggle
       lsp_diagnostics_enabled = true  -- Track the state of diagnostics
 
       function toggle_lsp_diagnostics()
@@ -35,7 +47,6 @@ with lib; {
           print("LSP Diagnostics is now " .. (lsp_diagnostics_enabled and "enabled" or "disabled"))
       end
 
-      -- Map the toggle function to a key combination, e.g., <leader>td
       vim.api.nvim_set_keymap('n', '<leader>td', ':lua toggle_lsp_diagnostics()<CR>', { noremap = true, silent = true })
     '';
 

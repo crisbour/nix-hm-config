@@ -3,24 +3,17 @@
     nvim-web-devicons
     {
       plugin = barbar-nvim;
-      type = "viml";
       config = ''
-        " Re-order to previous/next
-        nnoremap <silent> <A-<> <Cmd>BufferMovePrevious<CR>
-        nnoremap <silent> <A->> <Cmd>BufferMoveNext<CR>
+        -- Re-order to previous/next
+        vim.keymap.set('n', '<A-<>', '<Cmd>BufferMovePrevious<CR>', { silent = true })
+        vim.keymap.set('n', '<A->>', '<Cmd>BufferMoveNext<CR>', { silent = true })
 
-        " Close buffer
-        nnoremap <silent> <A-x> <Cmd>BufferClose<CR>
+        -- Close buffer
+        vim.keymap.set('n', '<A-x>', '<Cmd>BufferClose<CR>', { silent = true })
 
-        " Buffer navigation
-        map <C-j> <Cmd>BufferPrevious<CR>
-        map <C-k> <Cmd>BufferNext<CR>
-
-        " Go to window in split views
-        map <A-j> <C-w>j
-        map <A-k> <C-w>k
-        map <A-h> <C-w>h
-        map <A-l> <C-w>l
+        -- Buffer navigation
+        vim.keymap.set('n', '<C-j>', '<Cmd>BufferPrevious<CR>')
+        vim.keymap.set('n', '<C-k>', '<Cmd>BufferNext<CR>')
       '';
     }
   ];
