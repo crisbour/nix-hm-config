@@ -15,7 +15,7 @@ in
   #  #pkgs.inputs.nur.repos.peel.rofi-emoji
   #];
   home.packages = with pkgs; [
-    rofi-pass-wayland
+    wofi-pass
     rofi-power-menu
     rofi-screenshot
     rofi-wifi-menu

@@ -205,7 +205,7 @@ hl.bind(mod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("${pkgs.qrtool}/bin/qrtool
 hl.bind(mod .. " + A", hl.dsp.exec_cmd("pkill rofi || rofi -show drun"))
 hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("pkill rofi || rofi -show emoji"))
 hl.bind(mod .. " + W", hl.dsp.exec_cmd("wallpaper-picker"))
-hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("rofi-pass"))
+hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("wofi-pass"))
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -theme-str 'window {width: 50%;} listview {columns: 1;}' | cliphist decode | wl-copy"))
 
 -- Focus

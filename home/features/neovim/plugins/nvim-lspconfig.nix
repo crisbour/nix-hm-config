@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    ltex-ls
+    ltex-ls-plus
     svls
     verible
   ];
@@ -11,7 +11,7 @@
         clang-tools
         #spade-language-server
         nixd # Nix language server
-        ltex-ls
+        ltex-ls-plus
         lua-language-server
         matlab-language-server
         ruff
