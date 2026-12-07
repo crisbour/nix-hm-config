@@ -21,6 +21,7 @@ in
       permittedInsecurePackages = [
         "electron-41.10.7"
         "tmate-unstable-2022-08-07"
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
       # TODO Are there packages that I would like and are not in nixpkgs
       #packagesOverrides = pkgs: {
