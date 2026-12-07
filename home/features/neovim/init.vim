@@ -52,3 +52,7 @@ set nofoldenable                     " Disable folding at startup.
 "  update_in_insert = false,
 "  severity_sort = false,
 "})
+
+" Highlight past 100 characters
+" highlight Over100Length ctermbg=red ctermfg=white guibg=#BD4F4F guifg=#cccccc
+" match Over100Length /\%101v.\+/
