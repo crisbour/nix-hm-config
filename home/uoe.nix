@@ -16,6 +16,7 @@
 
     ./features/extra/cad.nix
     ./features/extra/mathematica.nix
+    ./features/llm/default.nix
   ];
 
   home = {
@@ -24,6 +25,7 @@
     homeDirectory = /. + builtins.getEnv "HOME";
     user-info = {
       username      = "cristi";
+      hostName      = "w9098";
       fullName      = "Cristian Bourceanu";
       email         = "v.c.bourceanu@sms.ed.ac.uk";
       github        = "crisbour";

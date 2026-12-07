@@ -29,6 +29,7 @@
     homeDirectory = /. + builtins.getEnv "HOME";
     user-info = {
       username      = "cristi";
+      hostName      = "promax";
       fullName      = "Cristi Bourceanu";
       email         = "bourceanu.cristi@gmail.com";
       github        = "crisbour";
