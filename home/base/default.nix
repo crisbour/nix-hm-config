@@ -4,6 +4,7 @@ let
   editor   = "nvim";
   terminal = "${pkgs.alacritty}/bin/alacritty";
   shell    = "${pkgs.zsh}/bin/zsh";
+  hostName = config.home.user-info.hostName;
 in
 {
   imports = [
@@ -41,18 +42,18 @@ in
       experimental-features = [ "nix-command" "flakes" ];
       warn-dirty = false;
       trusted-users = [ "@wheel" config.home.username ];
-      # Use `blazer` as nix-store cache
+      # Use nix-community cache for community packages and personal binary-cache
       substituters = [
+        "https://cache.nixos.org"
+        "https://nix-community.cachix.org"
+      ] ++ lib.optionals (hostName != "w9098") [
+        # Use `blazer` as nix-store cache
         "http://w9098.hyena-royal.ts.net:5000"
-        # Tracks nixos-unstable. These caches serve prebuilt Noctalia (C++/Qt) and
-        # Hyprland binaries — without them both compile from source on every rebuild.
-        "https://noctalia.cachix.org"
-        "https://hyprland.cachix.org"
       ];
       trusted-public-keys = [
-        "w9098.hyena-royal.ts.net:INWavQ8uSBgahDSv/KWISqjTZhCtCrsddQRrxJvRPy4="
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "http://w9098.hyena-royal.ts.net:5000"
       ];
       #access-tokens = {
       #  "github.com" = builtins.getEnv "GITHUB_TOKEN";

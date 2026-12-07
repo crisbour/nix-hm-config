@@ -6,6 +6,15 @@
     ./modern-min-sound.nix
   ];
 
+
+  nix.settings = {
+    # Use `blazer` as nix-store cache
+    substituters = [ "https://noctalia.cachix.org" ];
+    trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
   programs.noctalia = {
     enable = true;
     systemd.enable = true;

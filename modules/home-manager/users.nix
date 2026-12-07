@@ -10,6 +10,10 @@ in
       type = with types; nullOr str;
       default = null;
     };
+    hostName = mkOption {
+      type = with types; nullOr str;
+      default = null;
+    };
     fullName = mkOption {
       type = with types; nullOr str;
       default = null;
