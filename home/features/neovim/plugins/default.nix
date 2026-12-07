@@ -40,7 +40,7 @@ in
 
     # Language Server, Completion, and Formatting
     ## Format code: ./conform.nvim.nix
-    ./conform.nvim.nix
+    ./conform-nvim.nix
     ./nvim-cmp.nix
     ./nvim-lspconfig.nix
     # TODO: Learn how to make use of this plugin to inspect warnings and errors
