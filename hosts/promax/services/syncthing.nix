@@ -22,6 +22,7 @@
       overrideFolders = true;     # overrides any folders added or deleted through the WebUI
 
        # Open necessary ports for Syncthing
+       # 22000 TCP/UDP and 21027 UDP
       openDefaultPorts = true;
 
       settings.gui = {
@@ -32,7 +33,6 @@
       # Declarative device and folder configuration
       settings = {
         devices = {
-          #"precision" = { id = "6MVZSPE-CSNORHG-XDAWLF5-CVN7M73-DIPHFPI-YPLPODB-GA6ARCJ-3L5OTAM"; };
           "w9098" = { id = "2YGQ4VQ-OOLR5FG-FRQN3FW-MAILNH7-UGXGLGS-ITBAFST-H35IEE5-2ZXXOA4"; };
         };
 
@@ -46,6 +46,5 @@
     };
   };
 
-  networking.firewall.allowedTCPPorts = [ 8384 22000 ];
-  networking.firewall.allowedUDPPorts = [ 22000 21027 ];
+  networking.firewall.allowedTCPPorts = [ 8384 ];
 }

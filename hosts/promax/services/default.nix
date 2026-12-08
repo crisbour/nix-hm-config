@@ -1,7 +1,7 @@
 {pkgs, ...}:
 {
   imports = [
-    #./syncthing.nix
+    ./syncthing.nix
   ];
 
   # Ollama - Local LLM service for AI code suggestions (avante-nvim)
