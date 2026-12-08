@@ -48,6 +48,20 @@
 
   networking.firewall.trustedInterfaces = [ "virbr0" ];
 
+  # Start libvirt default network automatically
+  systemd.services.libvirt-default-network = {
+    description = "Start libvirt default network";
+    after = [ "libvirtd.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${config.programs.virt-manager.package}/bin/virsh net-start default || true
+    '';
+  };
+
   # Enable spice-vdagentd for clipboard sharing
   services.spice-vdagentd.enable = true;
 
