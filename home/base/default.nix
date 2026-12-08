@@ -47,14 +47,15 @@ in
       substituters = [
         "https://cache.nixos.org"
         "https://nix-community.cachix.org"
-      ] ++ lib.optionals (hostName != "w9098") [
+      ]
+      ++ lib.optionals (hostName != "w9098") [
         # Use `blazer` as nix-store cache
         "http://w9098.hyena-royal.ts.net:5000"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "http://w9098.hyena-royal.ts.net:5000"
+        "w9098.hyena-royal.ts.net:INWavQ8uSBgahDSv/KWISqjTZhCtCrsddQRrxJvRPy4="
       ];
       #access-tokens = {
       #  "github.com" = builtins.getEnv "GITHUB_TOKEN";
