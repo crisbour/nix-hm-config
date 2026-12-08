@@ -1,8 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = [
-    (pkgs.texlive.combine {
-      inherit (pkgs.texlive)
+    (pkgs.texliveSmall.withPackages (ps: with ps; [
       scheme-medium # base
       amsmath # math symbols
       biblatex
@@ -15,8 +14,7 @@
       preprint # for fullpage.sty
       moreverb
       # NOTE: Search packages named base on required style file at https://ctan.org/ (Comprehensive TEX Archive Network)
-      ;
-    })
+    ]))
   ];
 
   programs.neovim.plugins = with pkgs.vimPlugins; [

@@ -14,7 +14,7 @@
     };
     home-manager = {
       # TODO: Migrate to 26.11 once home-manager catches up with nixpkgs release
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # TODO: Remove nixos-generators and iso image gen
@@ -96,6 +96,10 @@
       url = "github:emmanuelrosa/erosanix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    #winapps = {
+    #    url = "github:winapps-org/winapps";
+    #    inputs.nixpkgs.follows = "nixpkgs";
+    #};
     alacritty-theme.url = "github:alexghr/alacritty-theme.nix";
     waveforms = {
       url = "github:liff/waveforms-flake";
@@ -108,7 +112,7 @@
 
     # Looks
     stylix = {
-      url = "github:danth/stylix/release-26.05";
+      url = "github:danth/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

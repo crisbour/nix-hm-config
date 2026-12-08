@@ -67,7 +67,8 @@
       # SHELL CONFIGURATION
       # =============================================================================
       shell = {
-        font_family = "NotoSans NF";
+        # Font from stylix configuration
+        #font_family = "NotoSans NF";
         polkit_agent = true;
         telemetry_enabled = true;
         corner_radius_scale = 0.0;
@@ -87,7 +88,7 @@
       # =============================================================================
       theme = {
         mode   = "dark";   # stay dark; no day/night switching (avoids clashing with the wallpaper switcher)
-        source = "builtin";
+        source = pkgs.lib.mkForce "builtin";
         builtin = "Eldritch";
         # Palette generation scheme. "dysfunctional" is Noctalia's "Disfunctional"
         # scheme (replaces the built-in default "M3 Tonal Spot").

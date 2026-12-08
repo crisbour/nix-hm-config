@@ -67,7 +67,7 @@ in
   systemd.user.startServices = "sd-switch";
 
   home = {
-    stateVersion = "26.05";
+    stateVersion = "26.11";
     #sessionPath = [ "$HOME/.local/bin" ];
     sessionVariables = {
       # FIX: Set FLAKE path at the user setup?
