@@ -46,7 +46,7 @@
     in {
       ExtensionSettings = mkExtensionSettings {
         "browserpass@maximbaz.com" = "browserpass-ce";
-        "{585280b0-ee78-428a-92c5-3fb3c0b85460}" = "cyberghost-vpn-free-proxy";
+        #"{585280b0-ee78-428a-92c5-3fb3c0b85460}" = "cyberghost-vpn-free-proxy";
         "uBlock0@raymondhill.net" = "ublock-origin";
         "zotero@chnm.gmu.edu" = "zotero-connector";
         "remarkable-firefox@lilleengen.io" = "read-on-remarkable-unofficial";
