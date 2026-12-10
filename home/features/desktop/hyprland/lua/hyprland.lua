@@ -345,6 +345,10 @@ hl.window_rule({
 
 -- Window rules (tag-setters first, then tag-consumers)
 hl.window_rule({
+  match = { class = "^(.*\\.exe)$" },
+  tag = "+floating-window",
+})
+hl.window_rule({
   match = { class = "(Impala|org.gnome.NautilusPreviewer|About|TUI.float|org.kde.kcalc)" },
   tag = "+floating-window",
 })
