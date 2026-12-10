@@ -1,6 +1,6 @@
 let
     using Pkg
-    pkgs = ["Revise", "OhMyREPL", "IJulia", "Pluto", "QuartoNotebookRunner", "LanguageServer", "PkgTemplates"]
+    pkgs = ["Revise", "IJulia", "Pluto", "QuartoNotebookRunner", "LanguageServer", "PkgTemplates"]
     for pkg in pkgs
         if Base.find_package(pkg) === nothing
             Pkg.add(pkg)
@@ -44,10 +44,10 @@ atreplinit() do repl
     catch e
         @warn "Error initializing Revise" exception = (e, catch_backtrace())
     end
-    # Load OhMyREPL.jl
-    try
-        @eval using OhMyREPL
-    catch e
-        @warn "Error initializing OhMyREPL" exception = (e, catch_backtrace())
-    end
+    # Load OhMyREPL.jl --- Integrated in Julia 1.13+
+    #try
+    #    @eval using OhMyREPL
+    #catch e
+    #    @warn "Error initializing OhMyREPL" exception = (e, catch_backtrace())
+    #end
 end

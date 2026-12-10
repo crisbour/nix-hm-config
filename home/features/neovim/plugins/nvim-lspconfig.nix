@@ -62,7 +62,7 @@
             capabilities = capabilities,
             cmd = {
               "julia",
-              "--project=@nvim-lspconfig",
+              -- "--project=@nvim-lspconfig",
               "--startup-file=no",
               "--history-file=no",
               "-e",
