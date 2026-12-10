@@ -9,7 +9,7 @@
     ./features/productivity
     ./features/desktop/channels
     ./features/desktop/electronics
-    ./features/desktop/gaming # Wine apps
+    ./features/desktop/wine.nix # Wine apps
     ./features/pass
     ./features/nfs
 

@@ -3,7 +3,7 @@
   imports = [
     ./base
     ./features/auth
-    ./features/desktop/alacritty
+    ./features/desktop/alacritty.nix
     ./features/desktop/gnome
     ./features/productivity
     ./features/devtools
