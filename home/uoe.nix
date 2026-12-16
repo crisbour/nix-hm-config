@@ -9,12 +9,12 @@
     ./features/productivity
     ./features/desktop/channels
     ./features/desktop/electronics
-    ./features/desktop/wine.nix # Wine apps
     ./features/pass
     ./features/nfs
 
+    ./features/desktop/wine.nix
     ./features/extra/cad.nix
-    ./features/extra/mathematica.nix
+    #./features/extra/mathematica.nix
     ./features/llm/default.nix
   ];
 

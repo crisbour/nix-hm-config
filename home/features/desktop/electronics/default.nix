@@ -9,5 +9,7 @@
     prusa-slicer
 
     picoscope
+
+    vial
   ];
 }

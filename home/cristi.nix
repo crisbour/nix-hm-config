@@ -3,19 +3,20 @@
   imports = [
     ./base
     ./features/auth
-    ./features/desktop/alacritty.nix
+    #./features/desktop/alacritty.nix
     #./features/desktop/gnome
     ./features/desktop/hyprland
     ./features/devtools
     ./features/productivity
     ./features/desktop/channels
     ./features/desktop/electronics
-    ./features/desktop/gaming
     ./features/pass
     #./features/nfs
 
-    ./features/extra/mathematica.nix
+    # Extra tools
+    ./features/extra/wine.nix
     ./features/extra/cad.nix
+    #./features/extra/mathematica.nix
     ./features/llm
 
     # Services
