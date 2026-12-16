@@ -30,6 +30,10 @@
     ../common/optional/ed-printer.nix
     ./services
     ./sops.nix
+
+    # Optional
+    ../common/optional/wireshark.nix
+
   ];
 
   mySystem.info = {
