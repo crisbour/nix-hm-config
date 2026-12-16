@@ -1,4 +1,4 @@
-{pkgs, config, ...}:
+{pkgs, config, inputs, ...}:
 {
   # FIXME: variables not set
   #home.sessionVariables = {
@@ -9,6 +9,7 @@
 
   home.packages = [
     pkgs.unstable.copilot-language-server
+    pkgs.mcp-nixos
   ];
 
   programs.neovim.plugins = with pkgs.vimPlugins; [

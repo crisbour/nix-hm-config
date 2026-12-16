@@ -377,6 +377,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+  match = {
+    class = "^(Makie)$",
+  },
+  tag = "+floating-window",
+})
+
+hl.window_rule({
   match = { tag = "floating-window" },
   float = true,
   center = true,
