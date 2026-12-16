@@ -35,6 +35,8 @@ with pkgs;
 
     tmate
 
+    uv
+
     # TODO: Perhaps use these with touchscreen display laptop
     #write_stylus
     #xournal

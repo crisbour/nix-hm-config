@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 # Copied from https://github.com/somasis/nixos/blob/665bf28a1a36246c57b50cc10eb7afce6fc70de2/users/somasis/desktop/study/citation.nix#L122
 let
   study = "${config.home.homeDirectory}/study";
@@ -8,6 +8,11 @@ let
 in
 {
   imports = [ ];
+
+  home.packages = [
+    # FIXME: fastmcp package broken in nixpkgs build
+    # inputs.zotero-mcp.packages.${pkgs.system}.default  # Disabled: depends on broken fastmcp-slim
+  ];
 
   programs.zotero = {
     enable = true;

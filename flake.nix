@@ -154,9 +154,6 @@
           inherit system;
           config = {
             allowUnfree = true;
-            problems.handlers = {
-              python314Packages.fastmcp-slim.broken = "ignore"; # or "warn"
-            };
           };
         }
       );
