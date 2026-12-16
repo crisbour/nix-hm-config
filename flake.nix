@@ -109,6 +109,11 @@
       url = "github:tangency-labs/solidcraft";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    zotero-mcp = {
+      url = "github:54yyyu/zotero-mcp";
+      #inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mcp-nixos.url = "github:utensils/mcp-nixos";
 
     # Looks
     stylix = {
@@ -127,6 +132,7 @@
       nixgl,
       nur,
       fenix,
+      mcp-nixos,
       ...
     }@inputs:
     # Remove polybar-pipewire overlay
@@ -148,6 +154,9 @@
           inherit system;
           config = {
             allowUnfree = true;
+            problems.handlers = {
+              python314Packages.fastmcp-slim.broken = "ignore"; # or "warn"
+            };
           };
         }
       );
@@ -166,6 +175,7 @@
       };
       rustOverlay = { ... }: { nixpkgs.overlays = [ fenix.overlays.default ]; };
       nurOverlay = { lib, ... }: { nixpkgs.overlays = [ nur.overlays.default ]; };
+      mcpOverlay = { ... }: { nixpkgs.overlays = [ mcp-nixos.overlays.default ]; };
 
       mkHomeConfiguration =
         hostModule: system:
@@ -179,6 +189,7 @@
             deploy-rs-cache-enable
             rustOverlay
             nurOverlay
+            mcpOverlay
           ];
           extraSpecialArgs = {
             inherit inputs outputs;

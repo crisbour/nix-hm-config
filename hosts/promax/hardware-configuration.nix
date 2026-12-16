@@ -61,7 +61,6 @@
   security.tpm2.enable = true;
 
   boot.initrd.systemd = {
-    enable=true;
     emergencyAccess = true;
     tpm2.enable = true;
   };
