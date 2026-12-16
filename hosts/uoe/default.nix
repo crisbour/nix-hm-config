@@ -34,6 +34,9 @@
     # Optional
     ../common/optional/wireshark.nix
 
+    # Backup server
+    ./reverse-proxy.nix
+    ./nextcloud.nix
   ];
 
   mySystem.info = {
