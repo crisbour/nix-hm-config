@@ -17,6 +17,7 @@ in
     (lib.mkIf (cfg.enable && cfg.oci == "docker") {
       virtualisation.docker = {
         enable = true;
+        enableNvidia = cfg.nvidia.enable;
         daemon.settings = {
           fixed-cidr-v6 = "fd00::/80";
           ipv6 = true;
@@ -26,10 +27,13 @@ in
     })
 
     (lib.mkIf (cfg.enable && cfg.oci == "podman") {
+      virtualisation.docker.enable = lib.mkForce false;  # Explicitly disable docker
+      virtualisation.oci-containers.backend = "podman";
       virtualisation.podman = {
         enable = true;
         dockerCompat = true;
         dockerSocket.enable = true;
+        enableNvidia = cfg.nvidia.enable;
       };
     })
 

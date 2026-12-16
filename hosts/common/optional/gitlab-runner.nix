@@ -2,15 +2,11 @@
 {
   boot.kernel.sysctl."net.ipv4.ip_forward" = true; # 1
 
-  # TODO: Check if there is a container option already setup, otherwise default to podman or docker
-  #virtualisation.containers.enable = true;
-  virtualisation.oci-containers.backend = "podman";
-
   systemd.services.gitlab-runner = {
-    serviceConfig.SupplementaryGroups = [ "podman" ];
+    serviceConfig.SupplementaryGroups = [ "docker" ];
   };
 
-  # TODO: Add all runners that I am interested about
+  # TODO: If we want to use podman: https://github.com/gabyx/nixos-gitlab-runner
   services.gitlab-runner = {
     enable = true;
     settings = {
@@ -26,6 +22,8 @@
         # `REGISTRATION_TOKEN`
         # TODO How to use secrets for tokens and ssh keys? https://git.eisfunke.com/config/nixos/-/blob/main/nixos/server/gitlab-runner.nix
         authenticationTokenConfigFile = config.sops.templates."gitlab-runner-uoe-auth".path;
+        # community managed, automatically updated nix image with flakes + commands pre-enabled
+        #dockerImage = "nixpkgs/nix-flakes:nixos-${config.system.nixos.release}-${pkgs.system}";
         dockerImage = "alpine";
 
         # Inspired from https://github.com/pcboy/nix-glab-runner/blob/master/configuration.nix
@@ -40,8 +38,11 @@
           "/nix/var/nix/db:/nix/var/nix/db:ro"
           "/nix/var/nix/daemon-socket:/nix/var/nix/daemon-socket:ro"
           "/var/run/docker.sock:/var/run/docker.sock"
-          "/var/lib/julia:/root/.julia"
-          #"/var/run/podman/podman.sock:/var/run/podman/podman.sock"
+          #"/var/run/podman/podman.sock:/var/run/docker.sock"
+          #"${pkgs.bash}/bin/bash:/usr/bin/sh:ro"
+          #"${pkgs.bash}/bin/bash:/bin/bash:ro"
+          #"${pkgs.bash}/bin/bash:/usr/bin/bash:ro"
+          #"${pkgs.bash}/bin/bash:/bin/sh:ro"
         ];
 
         # WARN: This is insecure, but I don't know how to use fuse otherwise
@@ -50,7 +51,7 @@
         # -> I could copy the service module from upstream and tweak it
         # Fixup: Use podman instead of docker, furthermore, could pass
         # --cap-add SYS_ADMIN and --device /dev/fuse to constrain privileges
-        dockerPrivileged = true;
+        #dockerPrivileged = true;
         dockerDisableCache = false;
         preBuildScript = pkgs.writeScript "setup-container" ''
           mkdir -p -m 0755 /nix/var/log/nix/drvs
@@ -63,7 +64,7 @@
           mkdir -p -m 0755 /nix/var/nix/profiles/per-user/root
           mkdir -p -m 0700 "$HOME/.nix-defexpr"
           . ${pkgs.nix}/etc/profile.d/nix-daemon.sh
-          ${pkgs.nix}/bin/nix-channel --add https://nixos.org/channels/nixos-26.11 nixpkgs
+          ${pkgs.nix}/bin/nix-channel --add https://nixos.org/channels/nixpkgs-unstable
           ${pkgs.nix}/bin/nix-channel --update nixpkgs
           ${pkgs.nix}/bin/nix-env -i ${concatStringsSep " " (with pkgs; [ nix cacert git openssh busybox])}
         '';
@@ -71,12 +72,24 @@
           ENV = "/etc/profile";
           USER = "root";
           NIX_REMOTE = "daemon";
-          PATH = "/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin:/bin:/sbin:/usr/bin:/usr/sbin";
+          PATH = (pkgs.lib.strings.makeSearchPathOutput "bin" "bin" (
+            with pkgs; [
+              gnugrep
+              coreutils
+              nix
+              openssh
+              gitleaks
+              bash
+              git
+            ]
+          ))
+          + ":/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin:/bin:/sbin:/usr/bin:/usr/sbin";
           NIX_SSL_CERT_FILE = "/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt";
           DOCKER_DRIVER = "overlay2";
           DOCKER_TLS_VERIFY = "1";
           DOCKER_CERT_PATH = "/certs/client";
         };
+        tagList = [ "nix" "build" ];
       };
     };
   };
@@ -87,6 +100,6 @@
   '';
 
   sops.secrets."gitlab-ci/url" = {};
-  sops.secrets."gitlab-ci/token" = {};
+  sops.secrets."gitlab-ci/token" = {}; # This is the registration token when adding a new runner in gitlab webpage
 
 }

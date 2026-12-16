@@ -3,7 +3,8 @@
   # Configure container runtime via mySystem.virtualisation module instead:
   mySystem.virtualisation = {
     enable = true;
-    oci = "podman";  # or "docker"
+    #oci = "podman";
+    oci = "docker";
     nvidia.enable = config.mySystem.info.has_nvidia;
   };
 
