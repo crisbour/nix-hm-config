@@ -113,7 +113,13 @@
       url = "github:54yyyu/zotero-mcp";
       #inputs.nixpkgs.follows = "nixpkgs";
     };
-    mcp-nixos.url = "github:utensils/mcp-nixos";
+    mcp-nixos = {
+      url = "github:utensils/mcp-nixos";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    # TODO: https://github.com/bitbloxhub/skills-flake/blob/main/skill-list.kdl
+    #skills-flake.url = "github:bitbloxhub/skills-flake";
 
     # Looks
     stylix = {

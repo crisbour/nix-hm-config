@@ -133,6 +133,7 @@ in
 
           # Enable Zotero API
           # TODO: Find how to enable Zotero API to work with Joplin ZoteroLink
+          "extensions.zotero.httpServer.localAPI.enabled" = true;
 
           # LibreOffice extension settings
           # TODO Setup LibreOffice perhaps like `somasis` or keep with Joplin BibTex manual export
