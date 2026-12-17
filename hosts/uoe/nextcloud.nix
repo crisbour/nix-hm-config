@@ -8,7 +8,7 @@
       home = "/data/nextcloud";
       hostName = "nix-nextcloud";
       # Need to manually increment with every major upgrade.
-      package = pkgs.nextcloud30;
+      package = pkgs.nextcloud35;
       # Let NixOS install and configure the database automatically.
       database.createLocally = true;
       # Let NixOS install and configure Redis caching automatically.
@@ -34,6 +34,10 @@
         trusted_domains = [
           "nc.adventure-bytes.com"
           "adventure-bytes.com"
+          "nc.hyena-royal.ts.net"
+          "nc.w9098.hyena-royal.ts.net"
+          "w9098.hyena-royal.ts.net"
+          "hyena-royal.ts.net"
         ];
         trusted_proxies = [ "localhost" "127.0.0.1" ];
         overwriteProtocol = "https";
@@ -43,8 +47,6 @@
         dbtype = "pgsql";
         dbname = "nextcloud";
         dbuser = "nextcloud";
-        adminuser = "admin";
-        adminpassFile = "${pkgs.writeText "admin-pass" "test1234#43?"}";
       };
       # Suggested by Nextcloud's health check.
       phpOptions."opcache.interned_strings_buffer" = "16";

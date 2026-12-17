@@ -28,15 +28,18 @@ in
       entryPoints = {
         web = {
           address = ":80";
+          # Don't redirect Tailscale domains to HTTPS (they use HTTP inside the encrypted tunnel)
           http.redirections.entrypoint = {
             to = "websecure";
             scheme = "https";
+            permanent = true;
           };
           forwardedHeaders = {
             trustedIPs = [
               "127.0.0.1/32"
               "10.0.0.0/8"
               "192.168.0.0/16"
+              "100.64.0.0/10"  # Tailscale CGNAT range
             ];
           };
         };
@@ -106,7 +109,7 @@ in
           };
 
           nextcloud = {
-            entryPoints = [ "web" "websecure" ];
+            entryPoints = [ "web" ];  # HTTP only for Tailscale (encrypted at tunnel level)
             rule = "Host(`nc.${domain}`)";
             service = "nextcloud";
           };
