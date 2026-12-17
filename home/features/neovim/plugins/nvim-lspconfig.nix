@@ -59,7 +59,6 @@
 
           vim.lsp.enable('julials')
           vim.lsp.config('julials',{
-            capabilities = capabilities,
             cmd = {
               "julia",
               "--project=@nvim-lspconfig",
